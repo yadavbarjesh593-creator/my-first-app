@@ -18,7 +18,6 @@ jobs:
           mkdir -p app/src/main/res/values
           mkdir -p app/src/main/res/mipmap-hdpi
           
-          # Move Kotlin files (update package path if needed)
           PKG=$(grep -m 1 "^package " MainActivity.kt | awk '{print $2}' | tr '.' '/')
           if [ -n "$PKG" ]; then
             mkdir -p "app/src/main/java/$PKG"
@@ -27,7 +26,6 @@ jobs:
             mv *.kt app/src/main/java/com/example/pixprompt/
           fi
 
-          # Move Manifest, Gradle, and Resource files
           [ -f AndroidManifest.xml ] && mv AndroidManifest.xml app/src/main/
           [ -f build.gradle.kts ] && mv build.gradle.kts app/
           [ -f proguard-rules.pro ] && mv proguard-rules.pro app/
@@ -35,11 +33,11 @@ jobs:
           [ -f themes.xml ] && mv themes.xml app/src/main/res/values/
           [ -f ic_launcher.png ] && cp ic_launcher.png app/src/main/res/mipmap-hdpi/
 
-          # Create root build.gradle.kts if missing
           cat << 'EOF' > build.gradle.kts
           plugins {
-              id("com.android.application") version "8.2.2" apply false
-              id("org.jetbrains.kotlin.android") version "1.9.22" apply false
+              id("com.android.application") version "8.7.2" apply false
+              id("org.jetbrains.kotlin.android") version "2.0.21" apply false
+              id("org.jetbrains.kotlin.plugin.compose") version "2.0.21" apply false
           }
           EOF
 
@@ -51,6 +49,8 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
       - name: Build Debug APK
         run: gradle assembleDebug
